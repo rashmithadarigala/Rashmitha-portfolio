@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rashmitha Darigala — ECE Student | Tech Enthusiast</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1724; /* dark navy */
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --blue-1: #0ea5e9; /* electric */
+      --blue-2: #2563eb; /* deep blue */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(14,165,233,0.06);
+      --text: #e6eef8;
+      --accent: linear-gradient(135deg,var(--blue-1),var(--blue-2));
+      --card-radius: 14px;
+    }
+
+    /* Light theme variables (will toggle via .light on html) */
+    html.light{ --bg: #f7fbff; --card: #ffffff; --muted:#475569; --text:#0b1220; --glass: rgba(2,6,23,0.03); }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(14,165,233,0.06), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(37,99,235,0.04), transparent),
+                  var(--bg);
+      color:var(--text); -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.45;
+      scroll-behavior: smooth;
+    }
+
+    /* Floating navbar */
+    .nav{
+      position:fixed; top:18px; left:50%; transform:translateX(-50%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px); border-radius:999px; padding:8px 14px; z-index:999;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.5);
+      display:flex; gap:12px; align-items:center;
+    }
+    .nav a{ color:var(--text); text-decoration:none; font-weight:600; padding:8px 12px; border-radius:999px; font-size:14px; }
+    .nav a:hover{ background:var(--glass-2); }
+
+    .container{ max-width:1080px; margin:120px auto 80px; padding:0 20px; }
+
+    .hero{
+      display:grid; grid-template-columns: 1fr 360px; gap:32px; align-items:center;
+      margin-bottom:40px;
+    }
+
+    .hero-card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:28px; border-radius:18px; box-shadow:0 8px 30px rgba(2,6,23,0.45);
+    }
+
+    .name{ font-size:clamp(26px,4vw,40px); font-weight:800; margin:0 0 6px; letter-spacing:-0.6px; }
+    .title{ color:var(--blue-1); font-weight:700; margin-bottom:12px; }
+    .bio{ color:var(--muted); margin:0 0 16px; }
+
+    .profile-pic{
+      height:160px; width:160px; border-radius:18px; background:linear-gradient(135deg,var(--blue-1),var(--blue-2));
+      display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:14px;
+      box-shadow:0 10px 30px rgba(16,24,40,0.65);
+    }
+
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none; border: none; cursor:pointer; }
+    .btn-primary{ background:var(--accent); color:white; }
+    .btn-ghost{ background:transparent; color:var(--text); border:1px solid rgba(255,255,255,0.06); }
+
+    /* Sections */
+    section{ margin:36px 0; }
+    h2{ margin:0 0 16px; font-size:20px; }
+
+    .grid-3{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .card{ background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(2,6,23,0.45); }
+    .skill-list{ display:flex; gap:8px; flex-wrap:wrap; }
+    .skill-pill{ padding:8px 10px; border-radius:10px; background:var(--glass); font-weight:600; font-size:13px; }
+
+    .contact-row{ display:flex; gap:14px; flex-wrap:wrap; }
+    .social{ display:inline-flex; gap:10px; align-items:center; }
+
+    footer{ margin:50px 0 80px; color:var(--muted); text-align:center; }
+
+    /* Responsive */
+    @media (max-width:880px){ .hero{ grid-template-columns:1fr; } .grid-3{ grid-template-columns:1fr; } .nav{ left:12px; transform:none; top:12px; } }
+
+    /* Simple reveal animations */
+    .reveal{ opacity:0; transform:translateY(14px) scale(0.995); transition: all 700ms cubic-bezier(.2,.9,.3,1); }
+    .reveal.visible{ opacity:1; transform:none; }
+
+    /* Floating theme toggle */
+    .theme-toggle{ display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border-radius:999px; background:var(--glass); cursor:pointer; }
+    .resume-link{ text-decoration:none; }
+
+    /* typing effect for subtitle */
+    .typing{ display:inline-block; border-right:2px solid rgba(255,255,255,0.18); padding-right:6px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink{ 50% { border-color: transparent; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <div style="width:8px"></div>
+    <button id="themeBtn" class="theme-toggle" title="Toggle light/dark">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-card reveal">
+        <p style="margin:0;color:var(--muted);font-weight:600;">Hello — I'm</p>
+        <h1 class="name">Rashmitha Darigala</h1>
+        <div class="title">ECE Student | Tech Enthusiast | Aspiring Developer</div>
+        <p class="bio">ECE undergraduate passionate about electronics, tech-driven problem solving and the start up world. I'm developing hands-on technical skills, learning to code and constantly exploring opportunities where technology meets entrepreneurship.</p>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1GKteT0Y4Gc42ksx03Iiiq9p2qTAjNwka/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download Resume</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+
+        <p style="margin-top:18px;color:var(--muted);font-weight:600;">Currently: Learning Python, Verilog, MATLAB & Embedded concepts</p>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:18px;align-items:center;">
+        <div class="profile-pic reveal">
+          <!-- placeholder text; replace with <img> when you have a picture -->
+          Add Photo
+        </div>
+
+        <div class="card" style="width:100%;text-align:center;">
+          <div style="font-weight:700;margin-bottom:6px">Quick Contact</div>
+          <div style="color:var(--muted);font-size:14px">rashmithadarigala@gmail.com</div>
+          <div style="color:var(--muted);font-size:14px">+91 87620 68782</div>
+          <div style="margin-top:10px;display:flex;justify-content:center;gap:10px">
+            <a class="social" href="https://www.linkedin.com/in/rashmitha-darigala-594848365" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="social" href="mailto:rashmithadarigala@gmail.com">Email</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <div class="card">
+        <p style="margin:0;color:var(--muted)">I am an ECE undergraduate with a keen interest in electronics and entrepreneurship. I enjoy hands-on development, learning to code, and building a foundation where hardware and software meet to solve real problems.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Technical Skills</strong>
+          <div style="height:10px"></div>
+          <div class="skill-list">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">C / C++ (basics)</span>
+            <span class="skill-pill">Verilog</span>
+            <span class="skill-pill">MATLAB</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Tools</strong>
+          <div style="height:10px"></div>
+          <div class="skill-list">
+            <span class="skill-pill">STM32 (basics)</span>
+            <span class="skill-pill">Simulation & Lab Tools</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Soft Skills</strong>
+          <div style="height:10px"></div>
+          <div class="skill-list">
+            <span class="skill-pill">Communication</span>
+            <span class="skill-pill">Teamwork</span>
+            <span class="skill-pill">Leadership</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / VOLUNTEERING -->
+    <section id="experience" class="reveal">
+      <h2>Experience & Involvement</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Volunteering</strong>
+          <ul style="margin-top:10px;color:var(--muted);"><li>Volunteering experience at Infosys Mysore</li></ul>
+        </div>
+
+        <div class="card">
+          <strong>Clubs & Memberships</strong>
+          <ul style="margin-top:10px;color:var(--muted);"><li>Member — TiE Student Chapter</li></ul>
+        </div>
+
+        <div class="card">
+          <strong>Projects</strong>
+          <div style="margin-top:10px;color:var(--muted);">No published projects yet — working on hands-on prototypes and learning projects. Will update soon.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2>Get in touch</h2>
+      <div class="card">
+        <p style="margin:0 0 12px;color:var(--muted);">Feel free to reach out for collaborations, internships, or to say hi.</p>
+        <div class="contact-row">
+          <a class="btn btn-primary" href="mailto:rashmithadarigala@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="tel:+918762068782">Call</a>
+          <a class="btn btn-ghost resume-link" href="https://drive.google.com/file/d/1GKteT0Y4Gc42ksx03Iiiq9p2qTAjNwka/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Resume</a>
+        </div>
+
+        <div style="margin-top:16px;color:var(--muted);">Connect: <a href="https://www.linkedin.com/in/rashmitha-darigala-594848365" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      </div>
+    </section>
+
+    <footer class="reveal">Built with ❤️ • Rashmitha Darigala • <span style="color:var(--muted);">2025</span></footer>
+  </main>
+
+  <script>
+    // Theme toggle (persist to localStorage)
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const root = document.documentElement;
+
+    function setTheme(isLight){
+      if(isLight){ root.classList.add('light'); themeIcon.textContent = '☀️'; }
+      else { root.classList.remove('light'); themeIcon.textContent = '🌙'; }
+      localStorage.setItem('portfolio-light', isLight ? '1' : '0');
+    }
+
+    // initialize
+    const saved = localStorage.getItem('portfolio-light');
+    setTheme(saved === '1');
+
+    themeBtn.addEventListener('click', ()=>{ const isLight = root.classList.contains('light'); setTheme(!isLight); });
+
+    // IntersectionObserver reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{ threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Smooth nav highlight (basic)
+    const navLinks = document.querySelectorAll('.nav a');
+    navLinks.forEach(a=> a.addEventListener('click', ()=>{ document.querySelectorAll('.nav a').forEach(x=> x.classList.remove('active')); a.classList.add('active'); }));
+
+    // Small accessibility: focus outlines for keyboard users
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Tab') document.body.classList.add('show-focus'); });
+  </script>
+</body>
+</html>
